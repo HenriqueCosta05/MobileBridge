@@ -1,4 +1,12 @@
-# mobile-bridge
+<h1 align="center">mobile-bridge</h1>
+<h3 align="center">Records what mobile apps do on physical devices, with evidence for every finding</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-1E40AF?style=for-the-badge" alt="License Apache 2.0" />
+</p>
 
 A Rust command-line tool for recording and analyzing how mobile applications interact with the operating
 system on **physical devices**. It collects evidence from the platform's supported diagnostic sources,
@@ -7,6 +15,12 @@ events that support it.
 
 > **Status: Milestone 1 (Android collection MVP), pre-release.** Android works on non-rooted devices
 > through adb. iOS support is planned (see [Platform capabilities](docs/PLATFORM_CAPABILITIES.md)).
+
+## How it works
+
+Secrets and other apps' log lines are filtered before any consumer sees an event. Details in [Architecture](docs/ARCHITECTURE.md).
+
+![Data flow from the Android device through providers, a bounded queue and the recorder to a redacted session and its analysis](.github/assets/recording-pipeline.svg)
 
 ## What it collects (Android)
 
